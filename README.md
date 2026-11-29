@@ -1,6 +1,10 @@
 
 # PyQA Nexus
 
+[![PyQA Nexus CI](https://github.com/nilavarasi-raj/pyqa-nexus/actions/workflows/playwright-tests.yml/badge.svg)](https://github.com/nilavarasi-raj/pyqa-nexus/actions/workflows/playwright-tests.yml)
+
+
+
 ### Python Playwright Test Automation Framework
 
 PyQA Nexus is a Python-based UI automation framework
@@ -9,6 +13,20 @@ Model (POM) design pattern.
 
 The project automates key user workflows of the
 SauceDemo e-commerce application.
+
+
+## Framework Highlights
+
+- 15 automated test executions using Playwright with Python
+- Page Object Model (POM) architecture
+- Data-driven testing with Pytest parametrization
+- Positive and negative test coverage
+- Login, Products, Cart and Checkout workflows
+- HTML test reporting using pytest-html
+- Failure screenshots and Playwright traces
+- Automated CI/CD with GitHub Actions
+- Successfully executed on Windows (Edge) and GitHub Actions (Linux Chromium)
+
 
 ## Tech Stack
 
@@ -26,29 +44,40 @@ https://www.saucedemo.com/
 
 ## Test Coverage
 
-| Test ID | Test Scenario | Type |
-|---------|---------------|------|
-| TC001 | Valid Login | Positive |
-| TC002 | Invalid Login | Negative |
-| TC003 | Products Verification | Positive |
-| TC004 | Add Product to Cart | Positive |
-| TC005 | Remove Product from Cart | Positive |
+
+## Test Coverage
+
+| Module   | Test Executions | Coverage |
+|----------|----------------:|----------|
+| Login    | 6               | Valid login, locked-out user, required fields, data-driven invalid credentials |
+| Products | 4               | Product visibility, price sorting (low/high), name sorting (A–Z) |
+| Cart     | 3               | Add product, remove product, add multiple products |
+| Checkout | 2               | Mandatory field validation, successful checkout |
+|**Total** | **15**          | **15 automated test executions** |
+
 
 ## Project Structure
 
 ```text
+
 pyqa-nexus/
+├── .github/
+│   └── workflows/
+│       └── playwright-tests.yml
 ├── pages/
 │   ├── login_page.py
 │   ├── products_page.py
-│   └── cart_page.py
+│   ├── cart_page.py
+│   └── checkout_page.py
 ├── tests/
 │   ├── test_login.py
 │   ├── test_products.py
-│   └── test_cart.py
+│   ├── test_cart.py
+│   └── test_checkout.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+
 ```
 
 ## Installation
@@ -106,13 +135,28 @@ Open report:
 - Execution Time: 20.74 seconds
 - Browser: Microsoft Edge
 
+
+## CI/CD Execution
+
+- Platform: GitHub Actions (Ubuntu)
+- Browser: Chromium (Headless)
+- Total Test Executions: 15
+- Passed: 15
+- Failed: 0
+- HTML Report: Available as a GitHub Actions artifact
+- Failure Evidence: Screenshots and Playwright traces retained on failure
+
+[View CI Execution Results](https://github.com/nilavarasi-raj/pyqa-nexus/actions)
+
+
 ## Future Enhancements
 
 - Additional test scenarios
-- Data-driven testing
 - Allure reporting
 - Cross-browser execution
-- GitHub Actions CI/CD integration
+- Parallel test execution
+- External test data management
+
 
 ## Author
 
